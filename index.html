@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAG / Agent 平台演示 · 合成数据</title>
+  <style>
+    :root { color-scheme: light; --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --sub:#6e6e73; --line:#d2d2d7; --blue:#0071e3; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.6; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 64px; }
+    h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .lead { color: var(--sub); margin: 0 0 20px; font-size: 15px; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; margin: 18px 0 28px; }
+    .nav a { display:inline-block; padding:8px 14px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--blue); text-decoration:none; font-size:14px; }
+    .nav a:hover { border-color:var(--blue); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin: 0 0 22px; }
+    .card h2 { margin:0 0 6px; font-size:20px; }
+    .card .desc { color:var(--sub); font-size:14px; margin: 0 0 14px; }
+    video { width:100%; height:auto; border-radius:10px; background:#000; display:block; }
+    .meta { color:var(--sub); font-size:13px; margin-top:10px; }
+    .meta a { color:var(--blue); }
+    footer { color:var(--sub); font-size:13px; margin-top:32px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>RAG / Agent 平台演示</h1>
+    <p class="lead">独立部署测试 · 合成数据「星海纺织」 · 独立部署的 RAG / Agent 知识问答平台</p>
+    <nav class="nav">
+      <a href="https://github.com/wang123180/rag_agent_demo/blob/main/README.md">README</a>
+      <a href="https://github.com/wang123180/rag_agent_demo/blob/main/01_架构与设计说明.md">架构与设计说明</a>
+      <a href="https://github.com/wang123180/rag_agent_demo/blob/main/02_检索评测结果与口径.md">检索评测口径</a>
+      <a href="https://github.com/wang123180/rag_agent_demo">GitHub 仓库</a>
+    </nav>
+
+    <section class="card" id="v1">
+      <h2>01 · 登录、知识库与 RAG 问答</h2>
+      <p class="desc">登录、知识库文档与 Office 预览、RAG 问答。</p>
+      <video controls preload="metadata" playsinline src="./演示视频/01_登录_知识库Office预览_RAG问答.mp4"></video>
+      <div class="meta"><a href="./演示视频/01_登录_知识库Office预览_RAG问答.mp4" download>下载视频 01</a> · 3 分 0 秒</div>
+    </section>
+
+    <section class="card" id="v2">
+      <h2>02 · RAG 问答与引用</h2>
+      <p class="desc">多问题问答与引用来源返回。</p>
+      <video controls preload="metadata" playsinline src="./演示视频/02_RAG问答与引用_多问题.mp4"></video>
+      <div class="meta"><a href="./演示视频/02_RAG问答与引用_多问题.mp4" download>下载视频 02</a> · 3 分 0 秒</div>
+    </section>
+
+    <section class="card" id="v3">
+      <h2>03 · 多 Agent 转接、无资料兜底、多轮查询增强</h2>
+      <p class="desc">多 Agent 转接会话、无资料拒答、多轮追问与查询增强。</p>
+      <video controls preload="metadata" playsinline src="./演示视频/03_多Agent转接_无资料兜底_多轮查询增强.mp4"></video>
+      <div class="meta"><a href="./演示视频/03_多Agent转接_无资料兜底_多轮查询增强.mp4" download>下载视频 03</a> · 3 分 0 秒</div>
+    </section>
+
+    <section class="card" id="v4">
+      <h2>04 · 自动模型路由、Trace 与 Memory</h2>
+      <p class="desc">自动模型路由、Trace 记录、Memory 个人记忆。</p>
+      <video controls preload="metadata" playsinline src="./演示视频/04_自动模型路由_Trace与Memory.mp4"></video>
+      <div class="meta"><a href="./演示视频/04_自动模型路由_Trace与Memory.mp4" download>下载视频 04</a> · 2 分 49 秒</div>
+    </section>
+
+    <section class="card" id="v5">
+      <h2>05 · 工具调用与文件产物</h2>
+      <p class="desc">Tool / Function Calling 生成 Word 文档、WPS 打开、附件读取。</p>
+      <video controls preload="metadata" playsinline src="./演示视频/05_工具调用与文件产物.mp4"></video>
+      <div class="meta"><a href="./演示视频/05_工具调用与文件产物.mp4" download>下载视频 05</a> · 2 分 13 秒</div>
+    </section>
+
+    <section class="card" id="v6">
+      <h2>06 · 反馈台账与飞轮</h2>
+      <p class="desc">负反馈登记、反馈详情、台账与知识缺口。</p>
+      <video controls preload="metadata" playsinline src="./演示视频/06_反馈台账与飞轮.mp4"></video>
+      <div class="meta"><a href="./演示视频/06_反馈台账与飞轮.mp4" download>下载视频 06</a> · 2 分 15 秒</div>
+    </section>
+
+    <section class="card" id="v7">
+      <h2>07 · 知识写入治理：审批 → 执行 → 生效</h2>
+      <p class="desc">变更审批、提交执行、解析索引，状态变为已生效。</p>
+      <video controls preload="metadata" playsinline src="./演示视频/07_知识写入治理_审批执行生效.mp4"></video>
+      <div class="meta"><a href="./演示视频/07_知识写入治理_审批执行生效.mp4" download>下载视频 07</a> · 1 分 37 秒</div>
+    </section>
+
+    <footer>演示数据来自虚构企业「星海纺织」的合成数据。</footer>
+  </main>
+</body>
+</html>
