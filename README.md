@@ -27,6 +27,7 @@
 6. **自动模型路由**：按问题长度、意图词、多问号、检索候选数分为 fast / standard / deep 三档；带本地专用工具的 Agent 强制使用本地模型。
 7. **企业微信**：只做身份源；工作台 OAuth 免密登录（state 一次性 / 5 分钟 / 防重放）；只读组织同步（原子快照、失败保留旧快照）；部门不自动授予知识权限。
 8. **工程化**：SSE 真流式、模型预热、并发限流、请求 ID / Trace / 错误事件、发布与回滚。
+9. **Agent Runtime / MCP / LangGraph（2026-12 新增）**：抽出 Agent Runtime 薄边界（RunState + Retriever/Tool/Memory/Validator/Planner 接口，默认 no-op，不改主链行为）；Tool Gateway 后接入 MCP 只读工具（stdio / Streamable HTTP，只读默认拒绝、白名单、SSRF 防护，测试环境默认关闭）；LangGraph 用于可选的只读数据分析工作流（plan → schema → SQL → execute → validate → answer，当前仅 PMC 助手开启，非多智能体）；新增 40 题答案级评测基线（规则 judge；LLM judge 已完成 2 题端到端验证）。
 
 ---
 
@@ -64,6 +65,8 @@ PostgreSQL（事实/管理/反馈） + Qdrant（向量） + 对象存储（原�
 > ▶ **在线直接播放**：<https://wang123180.github.io/rag_agent_demo/>（GitHub Pages；无需登录，也不用下载）
 
 > 全部使用合成数据录制，企业微信与性能工程化不在视频中展示。
+>
+> 08 为 2026-12 新增能力演示：MCP 只读接入（测试环境默认关闭，本地隔离环境验证）、LangGraph 只读数据分析工作流、40 题答案级评测。核心编排仍为自研，未使用 LangChain/Dify/AutoGen；不是多智能体，也未做混合检索。
 
 | 视频 | 演示内容 |
 |---|---|
@@ -74,6 +77,7 @@ PostgreSQL（事实/管理/反馈） + Qdrant（向量） + 对象存储（原�
 | [05_工具调用与文件产物](https://wang123180.github.io/rag_agent_demo/#v5) | 工具生成 Word 文档、WPS 打开、附件读取 |
 | [06_反馈台账与飞轮](https://wang123180.github.io/rag_agent_demo/#v6) | 负反馈、反馈详情、台账与知识缺口 |
 | [07_知识写入治理_审批执行生效](https://wang123180.github.io/rag_agent_demo/#v7) | 变更审批 → 提交执行 → 解析索引 → 已生效 |
+| [08_新增能力_MCP_LangGraph_评测](https://wang123180.github.io/rag_agent_demo/#v8) | MCP 只读工具调用、Trace、LangGraph 只读工作流、40 题答案级评测基线 |
 
 ---
 
@@ -90,6 +94,18 @@ PostgreSQL（事实/管理/反馈） + Qdrant（向量） + 对象存储（原�
 
 - 指标为**文档级** Recall / Hit / MRR / NDCG；失败请求按 0 分计入分母。
 - 详见 [`02_检索评测结果与口径.md`](./02_检索评测结果与口径.md)。
+
+**答案级评测基线（2026-12，自建 40 题合成/脱敏集）**：
+
+| 指标 | 数值 |
+|---|---|
+| 答案正确率 | 95.0%（仅该 40 题集；规则 judge 基线） |
+| 引用精确率 / 召回率 | 73.7% / 97.1% |
+| faithfulness | 77.7% |
+| 拒答正确率 | 66.7% |
+
+- LLM judge 已实现（OpenAI 兼容，temperature 0），完成 2 题端到端验证，不代表 40 题全量 LLM judge 结果。
+- 仅限自建评测集，不外推为整体答案准确率或线上效果；未使用 RAGAS。
 
 ---
 
@@ -109,6 +125,7 @@ PostgreSQL（事实/管理/反馈） + Qdrant（向量） + 对象存储（原�
    ├─ 04_自动模型路由_Trace与Memory.mp4
    ├─ 05_工具调用与文件产物.mp4
    ├─ 06_反馈台账与飞轮.mp4
-   └─ 07_知识写入治理_审批执行生效.mp4
+   ├─ 07_知识写入治理_审批执行生效.mp4
+   └─ 08_新增能力_MCP_LangGraph_评测.mp4
 ```
 
