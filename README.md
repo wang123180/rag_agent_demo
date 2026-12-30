@@ -66,7 +66,9 @@ PostgreSQL（事实/管理/反馈） + Qdrant（向量） + 对象存储（原�
 
 > 全部使用合成数据录制，企业微信与性能工程化不在视频中展示。
 >
-> 08 为测试账号完整流程录屏：MCP 只读接入（测试环境默认关闭，本地隔离环境验证）。LangGraph 只读数据分析工作流、40 题答案级评测详见文档说明；核心编排仍为自研，未使用 LangChain/Dify/AutoGen；不是多智能体，也未做混合检索。
+> 08 为测试账号完整流程录屏：MCP 只读接入（测试环境默认关闭，本地隔离环境验证）。
+>
+> 09 为 LangGraph 只读数据分析工作流录屏：正常只读统计（`plan → schema → sql → execute → validate → answer`）与写操作固定拒答（`WORKFLOW_WRITE_REJECTED`）；Trace 详情中的 workflow 字段来自 `/api/v1/traces/{id}` 真实返回的格式化展示。测试环境仅生产数据分析助手开启，合成数据；40 题答案级评测详见文档说明。核心编排仍为自研，未使用 LangChain/Dify/AutoGen；不是多智能体，也未做混合检索。
 
 | 视频 | 演示内容 |
 |---|---|
@@ -78,6 +80,7 @@ PostgreSQL（事实/管理/反馈） + Qdrant（向量） + 对象存储（原�
 | [06_反馈台账与飞轮](https://wang123180.github.io/rag_agent_demo/#v6) | 负反馈、反馈详情、台账与知识缺口 |
 | [07_知识写入治理_审批执行生效](https://wang123180.github.io/rag_agent_demo/#v7) | 变更审批 → 提交执行 → 解析索引 → 已生效 |
 | [08_MCP只读接入_测试账号完整流程](https://wang123180.github.io/rag_agent_demo/#v8) | 登录测试账号 → 选择星海演示助手 → 输入问题 → MCP 只读工具调用 → 回答来源 → Trace 工具调用详情 |
+| [09_LangGraph只读数据分析工作流_查询与只读边界](https://wang123180.github.io/rag_agent_demo/#v9) | 只读统计 2026 年 10 月回修工厂前 5 名 → Trace workflow 耗时与工具调用 → workflow 图内步骤；删除请求固定拒答 `WORKFLOW_WRITE_REJECTED` |
 
 ---
 
@@ -126,6 +129,7 @@ PostgreSQL（事实/管理/反馈） + Qdrant（向量） + 对象存储（原�
    ├─ 05_工具调用与文件产物.mp4
    ├─ 06_反馈台账与飞轮.mp4
    ├─ 07_知识写入治理_审批执行生效.mp4
-   └─ 08_MCP只读接入_测试账号完整流程.mp4
+   ├─ 08_MCP只读接入_测试账号完整流程.mp4
+   └─ 09_LangGraph只读数据分析工作流_查询与只读边界.mp4
 ```
 

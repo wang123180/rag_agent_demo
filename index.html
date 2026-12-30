@@ -31,7 +31,8 @@
       <a href="https://github.com/wang123180/rag_agent_demo/blob/main/README.md">README</a>
       <a href="https://github.com/wang123180/rag_agent_demo/blob/main/01_架构与设计说明.md">架构与设计说明</a>
       <a href="https://github.com/wang123180/rag_agent_demo/blob/main/02_检索评测结果与口径.md">检索/答案评测口径</a>
-      <a href="#v8">新增能力</a>
+      <a href="#v8">MCP 演示</a>
+      <a href="#v9">LangGraph 工作流</a>
       <a href="https://github.com/wang123180/rag_agent_demo">GitHub 仓库</a>
     </nav>
 
@@ -89,6 +90,13 @@
       <p class="desc">登录测试账号 → 选择星海演示助手 → 输入问题 → MCP 只读工具调用 → 回答来源 → Trace 工具调用详情（合成/脱敏数据）。</p>
       <video controls preload="metadata" playsinline src="./演示视频/08_MCP只读接入_测试账号完整流程.mp4"></video>
       <div class="meta"><a href="./演示视频/08_MCP只读接入_测试账号完整流程.mp4" download>下载视频 08</a> · 0 分 54 秒</div>
+    </section>
+
+    <section class="card" id="v9">
+      <h2>09 · LangGraph 只读数据分析工作流：查询与只读边界</h2>
+      <p class="desc">星海生产数据分析助手：只读统计 2026 年 10 月各回修工厂数量前 5 名 → Trace 记录 workflow 耗时与工具调用 → workflow 字段展示图内步骤；再要求删除回修记录 → 固定只读拒答（WORKFLOW_WRITE_REJECTED）。（合成数据，测试账号）</p>
+      <video controls preload="metadata" playsinline src="./演示视频/09_LangGraph只读数据分析工作流_查询与只读边界.mp4"></video>
+      <div class="meta"><a href="./演示视频/09_LangGraph只读数据分析工作流_查询与只读边界.mp4" download>下载视频 09</a> · 1 分 35 秒</div>
     </section>
 
     <footer>演示数据来自虚构企业「星海纺织」的合成数据；新增能力视频使用合成/脱敏数据。</footer>
