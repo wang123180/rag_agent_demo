@@ -27,7 +27,7 @@
 6. **自动模型路由**：按问题长度、意图词、多问号、检索候选数分为 fast / standard / deep 三档；带本地专用工具的 Agent 强制使用本地模型。
 7. **企业微信**：只做身份源；工作台 OAuth 免密登录（state 一次性 / 5 分钟 / 防重放）；只读组织同步（原子快照、失败保留旧快照）；部门不自动授予知识权限。
 8. **工程化**：SSE 真流式、模型预热、并发限流、请求 ID / Trace / 错误事件、发布与回滚。
-9. **Agent Runtime / MCP / LangGraph（2026-12 新增）**：抽出 Agent Runtime 薄边界（RunState + Retriever/Tool/Memory/Validator/Planner 接口，默认 no-op，不改主链行为）；Tool Gateway 后接入 MCP 只读工具（stdio / Streamable HTTP，只读默认拒绝、白名单、SSRF 防护，测试环境默认关闭）；LangGraph 用于可选的只读数据分析工作流（plan → schema → SQL → execute → validate → answer，当前仅 PMC 助手开启，非多智能体）；新增 40 题答案级评测基线（规则 judge；LLM judge 已完成 2 题端到端验证）。
+9. **Agent Runtime / MCP / LangGraph（2026-12 新增）**：抽出 Agent Runtime 薄边界（RunState + Retriever/Tool/Memory/Validator/Planner 接口，默认 no-op，不改主链行为）；Tool Gateway 后接入 MCP 只读工具（stdio / Streamable HTTP，只读默认拒绝、白名单、SSRF 防护，测试环境默认关闭）；LangGraph 用于可选的只读数据分析工作流（plan → schema → SQL → execute → validate → answer，按 Agent 配置开启，演示环境为生产数据分析助手，非多智能体）；新增 40 题答案级评测基线（规则 judge；LLM judge 已完成 2 题端到端验证）。
 
 ---
 
